@@ -1,1 +1,72 @@
-{"name":"looma-mobile","version":"1.0.0","private":true,"main":"node_modules/expo/AppEntry.js","scripts":{"start":"expo start","android":"expo start --android","ios":"expo start --ios","web":"expo start --web","typecheck":"tsc --noEmit"},"dependencies":{"@react-native-async-storage/async-storage":"2.2.0","@supabase/supabase-js":"2.89.0","expo":"54.0.25","expo-status-bar":"3.0.9","expo-image-picker":"17.0.8","expo-speech":"14.0.7","expo-haptics":"15.0.7","react":"19.1.0","react-native":"0.81.5","react-native-url-polyfill":"2.0.0"},"devDependencies":{"@types/react":"19.1.10","@types/node":"22.19.11","typescript":"~5.9.2"}}
+{
+  "name": "looma-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "desktop:dev": "concurrently -k \"expo start --web\" \"wait-on http://localhost:8081 && electron .\"",
+    "build:desktop": "expo export --platform web --output-dir dist",
+    "package:win": "npm run build:desktop && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@supabase/supabase-js": "2.89.0",
+    "expo": "54.0.25",
+    "expo-status-bar": "3.0.9",
+    "expo-image-picker": "17.0.8",
+    "expo-speech": "14.0.7",
+    "expo-haptics": "15.0.7",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-url-polyfill": "2.0.0",
+    "react-dom": "19.1.0",
+    "react-native-web": "~0.21.0",
+    "@expo/metro-runtime": "~6.1.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.10",
+    "@types/node": "22.19.11",
+    "typescript": "~5.9.2",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "concurrently": "^9.2.1",
+    "wait-on": "^8.0.4"
+  },
+  "build": {
+    "appId": "com.cognara.looma",
+    "productName": "Looma",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/looma-icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/looma-icon.png",
+      "artifactName": "Looma-Setup-${version}-Windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Looma"
+    }
+  }
+}
