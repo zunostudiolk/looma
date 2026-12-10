@@ -1,31 +1,40 @@
 # Looma Mobile — Version 1
 
-Native Expo React Native app (not an HTML/PWA project).
+Native Expo + React Native application (not an HTML website).
 
 ## Included
-- Android/iOS Expo application project.
-- Supplied Looma icon asset in assets/looma-icon.png, used by the native app icon and splash configuration. Artwork was retained and exported as a smaller PNG for platform compatibility.
+- Native Android/iOS app foundation.
+- Original Looma icon asset used for the app icon and splash configuration.
 - Guest-only onboarding: display name only, no email/password form.
-- Supabase anonymous sign-in using the configured project URL and a publishable key.
-- Local preview mode when the Supabase key is not configured.
+- Supabase anonymous sign-in.
+- Local guest preview when no publishable key is configured.
 - 61 language catalogue entries including Sinhala, English and French.
-- Five learning sections with 20 levels each (100 levels per language).
-- Starter lesson interactions for English, French and Sinhala; reusable placeholder exercise for other languages.
-- XP, gems, daily goal, avatar/name profile editing, Practice hub and chess learning entry.
-- Local guest progress persistence with AsyncStorage.
+- Five sections with 20 levels each (100 levels per language).
+- Starter lesson interactions for English, French and Sinhala; template exercises for other catalogue languages.
+- XP, gems, daily goal, avatar/name editing, Practice hub and chess learning entry.
+- Local progress persistence using AsyncStorage.
+- Cloud guest profile and learning-progress synchronization through Supabase.
 
-## Run
+## Setup
 1. Install Node.js LTS.
-2. Run npm install.
-3. Copy .env.example to .env.
-4. Add your Supabase publishable key from Project Settings → API Keys. Never include a service-role/secret key in a mobile app.
-5. Confirm anonymous sign-in is enabled in Supabase Authentication.
-6. Run npx expo start and open with Expo Go, or npm run android with Android tooling installed.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env`.
+4. Set `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the project's **publishable** key from Supabase Project Settings → API Keys. Never put a service-role/secret key in a mobile app.
+5. Confirm Anonymous Sign-Ins are enabled in Supabase Authentication.
+6. In the Supabase SQL Editor, run `supabase/schema.sql` to create the profile and progress tables and their row-level security policies.
+7. Run `npx expo start`; open with Expo Go, or use `npm run android` with Android tooling installed.
 
-Supabase URL is prefilled: https://pfnpgdoqbwlggoxwdwnf.supabase.co. Anonymous sessions persist on the device. Clearing app data or signing out makes an anonymous identity unrecoverable unless a future identity-linking/recovery flow is added.
+The Supabase URL is prefilled in `src/lib/supabase.ts`: `https://pfnpgdoqbwlggoxwdwnf.supabase.co`.
 
-## Database
-Run supabase/schema.sql in the Supabase SQL Editor. RLS policies restrict each profile/progress row to its authenticated owner. Remote profile/progress synchronization is not yet wired in this build; the schema is supplied for the next integration step.
+## Guest identity and data
+A guest enters only a display name. Supabase creates an anonymous auth user; the app stores the session with AsyncStorage and syncs profile/progress rows to `looma_profiles` and `looma_progress`. RLS restricts rows to the signed-in user.
 
-## Scope and limitations
-This is a native mobile app foundation with working starter flows, not a claim that all 270 requested feature entries or 6,100 complete lessons are implemented. The language catalogue and progression framework exist, but most languages currently use sample/template lesson content. Production chess gameplay/matches, social/friends, global leaderboards, AI tutor/video roleplay, subscriptions, push reminders, offline downloads, and full account deletion/recovery require additional development and testing.
+Anonymous identities are device/session-bound. Clearing app data or losing the anonymous session can make that identity unrecoverable; account linking/recovery is not included in this guest-only version. Local AsyncStorage remains the device fallback.
+
+## Current scope
+The catalogue and 100-level progression framework are present, but this is not 6,100 fully authored lessons. Most languages currently use reusable sample/template exercises. Production chess matches, friends/social systems, global leaderboards, AI tutor/video roleplay, subscriptions, push notifications, offline course downloads, and full account deletion/recovery need further implementation and testing.
+
+## Build
+- `npm run typecheck`
+- `npx expo start`
+- `npm run android`
