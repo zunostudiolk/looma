@@ -38,3 +38,12 @@ The catalogue and 100-level progression framework are present, but this is not 6
 - `npm run typecheck`
 - `npx expo start`
 - `npm run android`
+
+
+## Windows 11 desktop app
+
+A standalone Windows desktop installer is configured in this repository. The app opens in its own Looma window and does not require a browser tab. See [WINDOWS.md](./WINDOWS.md).
+
+GitHub Actions builds a Windows x64 NSIS installer and uploads it as the `Looma-Windows-Installer` artifact. Open the repository's Actions tab, choose **Build Looma for Windows**, and download the artifact from a successful run.
+
+For local packaging: `npm install`, `npm run build:desktop`, `npm run package:win`.
