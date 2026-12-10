@@ -12,7 +12,7 @@ function createWindow() {
     title: 'Looma',
     backgroundColor: '#090a09',
     autoHideMenuBar: true,
-    icon: path.join(__dirname, '..', 'assets', 'looma-icon.png'),
+    icon: path.join(__dirname, '..', 'assets', 'looma-icon.ico'),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
