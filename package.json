@@ -46,7 +46,7 @@
     "files": [
       "dist/**/*",
       "electron/**/*",
-      "assets/looma-icon.png",
+      "assets/looma-icon.ico",
       "package.json"
     ],
     "win": {
@@ -58,7 +58,7 @@
           ]
         }
       ],
-      "icon": "assets/looma-icon.png",
+      "icon": "assets/looma-icon.ico",
       "artifactName": "Looma-Setup-${version}-Windows-${arch}.${ext}"
     },
     "nsis": {
