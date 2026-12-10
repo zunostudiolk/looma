@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "desktop:dev": "concurrently -k \"expo start --web\" \"wait-on http://localhost:8081 && electron .\"",
     "build:desktop": "expo export --platform web --output-dir dist",
-    "package:win": "npm run build:desktop && electron-builder --win nsis --x64"
+    "package:win": "npm run build:desktop && electron-builder --win nsis --x64 --publish never"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
