@@ -1,0 +1,1 @@
+Windows desktop installer workflow: `windows-desktop.yml`. It runs on main pushes affecting the app/desktop files and can also be started manually from GitHub Actions.
